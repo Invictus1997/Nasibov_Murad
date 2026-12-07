@@ -1,0 +1,109 @@
+name: soundclaude
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Локальна заміна Cloudflare R2. Ключі мають збігатися з S3_ACCESS_KEY / S3_SECRET_KEY у server/.env
+  rustfs:
+    image: rustfs/rustfs:1.0.0
+    environment:
+      RUSTFS_ACCESS_KEY: devaccess
+      RUSTFS_SECRET_KEY: devsecret123
+      RUSTFS_VOLUMES: /data
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CORS_ALLOWED_ORIGINS: http://localhost:5173
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - s3data:/data
+
+  # Один раз створює бакет media і завершується
+  storage-init:
+    image: amazon/aws-cli:latest
+    depends_on:
+      - rustfs
+    environment:
+      AWS_ACCESS_KEY_ID: devaccess
+      AWS_SECRET_ACCESS_KEY: devsecret123
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://rustfs:9000
+      S3_BUCKET: media
+    volumes:
+      - ./infra:/infra:ro
+    entrypoint: ["sh", "/infra/storage-init.sh"]
+    restart: "no"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  server:
+    image: node:24-slim
+    working_dir: /app
+    command: sh -c "npm install && npm run migrate && npm run seed && npm run dev"
+    env_file: ./server/.env
+    # Перевизначаємо адреси з server/.env: усередині Docker сервіси звертаються одне до одного за іменами
+    environment:
+      PORT: 5000
+      DATABASE_URL: postgres://app:app@postgres:5432/app
+      S3_ENDPOINT: http://rustfs:9000
+      S3_REGION: us-east-1
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      CHOKIDAR_USEPOLLING: ${WATCH_POLLING:-false}
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./server:/app
+      - server_node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+      start_period: 60s
+
+  web:
+    image: node:24-slim
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      API_PROXY_TARGET: http://server:5000
+      CHOKIDAR_USEPOLLING: ${WATCH_POLLING:-false}
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - client_node_modules:/app/node_modules
+    depends_on:
+      - server
+
+volumes:
+  pgdata:
+  s3data:
+  server_node_modules:
+  client_node_modules:

@@ -1,0 +1,276 @@
+.player-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--player-height);
+  padding: 0 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.player-bar__empty {
+  font-size: 14px;
+}
+
+.player-bar--active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.player-bar__track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.player-bar__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.player-bar__title,
+.player-bar__author {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.player-bar__title {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+.player-bar__author {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.player-bar__title:hover,
+.player-bar__author:hover {
+  text-decoration: underline;
+}
+
+.player-bar__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.player-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-bar__side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.player-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-h);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.player-btn:hover {
+  background: var(--surface-raised);
+}
+
+.player-btn--text {
+  width: auto;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.player-btn--on {
+  color: var(--accent);
+  background: var(--surface-raised);
+}
+
+.player-btn--main {
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+}
+
+.player-btn--main:hover {
+  background: var(--accent-hover);
+}
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.player-progress__time {
+  min-width: 38px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.player-range {
+  flex: 1;
+  height: 4px;
+  margin: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--fill, 0%),
+    var(--surface-raised) var(--fill, 0%)
+  );
+  appearance: none;
+  cursor: pointer;
+}
+
+.player-range::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-h);
+  appearance: none;
+}
+
+.player-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text-h);
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.player-volume__range {
+  width: 96px;
+  flex: none;
+}
+
+.queue-panel {
+  position: absolute;
+  right: 16px;
+  bottom: calc(var(--player-height) + 8px);
+  width: 360px;
+  max-height: min(480px, 70vh);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.queue-panel__title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.queue-panel__title:not(:first-child) {
+  margin-top: 16px;
+}
+
+.queue-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queue-panel__empty {
+  margin: 0;
+  font-size: 14px;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  list-style: none;
+}
+
+.queue-item__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.queue-item__title {
+  overflow: hidden;
+  color: var(--text-h);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-item__author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.queue-item__remove {
+  flex: none;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.queue-item__remove:hover {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .player-bar--active {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .player-bar__center .player-progress,
+  .player-volume {
+    display: none;
+  }
+
+  .queue-panel {
+    right: 8px;
+    left: 8px;
+    width: auto;
+  }
+}

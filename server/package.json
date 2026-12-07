@@ -1,0 +1,55 @@
+{
+  "name": "soundclaude-server",
+  "version": "1.0.0",
+  "description": "SoundClaude REST API backend",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "migrate": "node src/lib/runMigration.js up",
+    "migrate:down": "node src/lib/runMigration.js down",
+    "migrate:pgm": "node-pg-migrate -m migrations up",
+    "migrate:create": "node-pg-migrate -m migrations create",
+    "seed": "node seed/index.js",
+    "db:local": "node scripts/local-db.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
+    "@aws-sdk/s3-request-presigner": "^3.1183.0",
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.2.0",
+    "google-auth-library": "^11.3.4",
+    "jsonwebtoken": "^9.0.2",
+    "node-pg-migrate": "^7.5.0",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.11.5"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^19.0.0-beta.20",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.13.0",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.0",
+    "prettier": "^3.9.9",
+    "supertest": "^7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "./tests/env.js"
+    ],
+    "transform": {}
+  }
+}

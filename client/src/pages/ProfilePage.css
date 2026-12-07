@@ -1,0 +1,34 @@
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.profile__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile__info h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile__meta {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile .actions {
+    justify-content: center;
+  }
+}

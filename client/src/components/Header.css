@@ -1,0 +1,172 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-height);
+  padding: 0 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__nav {
+  display: flex;
+  gap: 16px;
+}
+
+.header__nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header__nav a:hover,
+.header__nav a.active {
+  color: var(--text-h);
+}
+
+.header__search {
+  flex: 1;
+  max-width: 420px;
+}
+
+.header__search input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.header__auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 200px;
+  color: var(--text-h);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.header__user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header__icons {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.header__icons a,
+.header__settings-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--text-h);
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.header__icons a:hover {
+  background: var(--surface-raised);
+}
+
+.header__settings-icon,
+.header__logout-icon {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .header {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .header__logo {
+    font-size: 18px;
+  }
+
+  .header__icons a,
+  .header__settings-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header__auth {
+    gap: 4px;
+  }
+
+  .header__nav,
+  .header__search,
+  .header__user-name,
+  .header__settings-text,
+  .header__logout-text {
+    display: none;
+  }
+
+  .header__logout-icon {
+    display: inline;
+  }
+
+  .header__auth .header__logout {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-color: transparent;
+    font-size: 18px;
+  }
+
+  .header__icons,
+  .header__settings-icon {
+    display: inline-flex;
+  }
+
+  .header__auth {
+    margin-left: 0;
+  }
+
+  .header__auth .button {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+
+.header__settings {
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.header__settings:hover {
+  color: var(--text-h);
+}
+
+.header__icons a:first-child {
+  font-size: 24px;
+}

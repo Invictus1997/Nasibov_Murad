@@ -1,0 +1,143 @@
+.admin__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--text-h);
+}
+
+.chip--active {
+  border-color: var(--accent);
+  background: rgba(255, 90, 31, 0.12);
+  color: var(--text-h);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.admin-card__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.admin-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-card__kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-card__kind .badge {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.admin-card__title {
+  overflow-wrap: anywhere;
+  color: var(--text-h);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.admin-card__title:hover {
+  text-decoration: underline;
+}
+
+.admin-card__reason {
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.admin-card__comment {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.admin-card__meta {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-card__role {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 14px;
+}
+
+.badge--open {
+  background: rgba(255, 90, 31, 0.15);
+  color: var(--accent);
+}
+
+.badge--resolved {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success);
+}
+
+@media (max-width: 600px) {
+  .admin-card__actions {
+    width: 100%;
+  }
+
+  .admin-card__actions .button {
+    flex: 1;
+  }
+}
